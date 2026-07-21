@@ -277,7 +277,7 @@ class IntentRouter:
             result.confidence = 0.7
 
         # 4. Map categories
-        from router.manifest import INTENT_CATEGORIES
+        from .manifest import INTENT_CATEGORIES
         result.categories = INTENT_CATEGORIES.get(result.intent, [])
 
         # 5. Lock mode (skip lock for chat, skip if just expired)

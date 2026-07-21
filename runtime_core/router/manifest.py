@@ -93,7 +93,7 @@ def load_skill_manifest() -> dict[str, list[tuple[str, str]]]:
         from tools.skills_tool import _find_all_skills
         skills = _find_all_skills()
     except Exception:
-        skills = []
+        skills = _manual_scan()
     
     if not skills:
         # Fallback: manual scan

@@ -88,9 +88,9 @@ class BenchmarkResult:
     policy_score: float = 0.0; locked: bool = False; router_source: str = ""
 
 def run_benchmark():
-    from router.intent import IntentRouter
-    from router.complexity import ComplexityEstimator
-    from router.adaptive import AdaptivePolicyEngine
+    from runtime_core.router.intent import IntentRouter
+    from runtime_core.router.complexity import ComplexityEstimator
+    from runtime_core.router.adaptive import AdaptivePolicyEngine
     results = {}; all_r = []
     for sname, queries in TEST_SETS.items():
         sr = []; router = IntentRouter(); adaptive = AdaptivePolicyEngine()

@@ -211,7 +211,7 @@ class ContextCompiler:
         self.ir.categories = categories
         
         # Apply policy from intent
-        from router.intent import RouterPolicy
+        from .intent import RouterPolicy
         policy = RouterPolicy.for_intent(intent)
         self.ir.policy_history = policy.history
         self.ir.policy_memory = policy.memory

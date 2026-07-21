@@ -194,7 +194,7 @@ class AdaptivePolicyEngine:
         lock_active: bool = False,
     ) -> dict:
         """Compute final policy using continuous scoring, not if/else thresholds."""
-        from router.complexity import ComplexityEstimator
+        from .complexity import ComplexityEstimator
         
         # ── Compound Confidence ──
         final_confidence = confidence
@@ -269,7 +269,7 @@ class AdaptivePolicyEngine:
             tools = "all"
         
         # ── Apply intent base as minimum ──
-        from router.intent import RouterPolicy
+        from .intent import RouterPolicy
         base = RouterPolicy.for_intent(intent)
         budget = max(base.budget // 2, budget)  # At least half of intent base
         history = max(2 if intent != "chat" else 0, history)
