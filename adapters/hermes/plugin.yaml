@@ -2,4 +2,4 @@ name: hermes-runtime
 version: 1.0.0
 description: "Hermes Runtime Layer — Intent Router, Context Compiler, Adaptive Policy Engine, Tool Registry, Memory Router, Prompt Profiler, Tool Graph, Observability"
 author: girosole60
-kind: system
+kind: standalone

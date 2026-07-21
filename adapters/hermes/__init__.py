@@ -50,8 +50,8 @@ def register(ctx) -> None:
     
     # 0. Initialize Adaptive Policy Engine with Auto Tuning
     try:
-        from router.adaptive import AdaptivePolicyEngine
-        from router.metrics import MetricsStore
+        from .router.adaptive import AdaptivePolicyEngine
+        from .router.metrics import MetricsStore
         global _adaptive
         _adaptive = AdaptivePolicyEngine()
         # Load auto-tuned values from historical metrics
@@ -69,7 +69,7 @@ def register(ctx) -> None:
     
     # 1. Load skill manifest
     try:
-        from router.manifest import load_skill_manifest, format_manifest_for_prompt
+        from .router.manifest import load_skill_manifest, format_manifest_for_prompt
         manifest = load_skill_manifest()
         global _manifest_text
         _manifest_text = format_manifest_for_prompt(manifest)
@@ -80,7 +80,7 @@ def register(ctx) -> None:
     
     # 2. Initialize Intent Router
     try:
-        from router.intent import IntentRouter
+        from .router.intent import IntentRouter
         global _router
         _router = IntentRouter(llm_provider=ctx.llm if hasattr(ctx, 'llm') else None)
         logger.info("  router: initialized")
@@ -89,8 +89,8 @@ def register(ctx) -> None:
     
     # 3. Initialize Context Compiler + Profiler
     try:
-        from router.compiler import ContextCompiler
-        from router.profiler import PromptProfiler
+        from .router.compiler import ContextCompiler
+        from .router.profiler import PromptProfiler
         global _compiler, _profiler
         _compiler = ContextCompiler()
         _profiler = PromptProfiler()
@@ -123,10 +123,10 @@ def _on_session_start(**kwargs) -> None:
     """
     global _router, _compiler
     if _router:
-        from router.intent import IntentRouter
+        from .router.intent import IntentRouter
         _router = IntentRouter()
     if _compiler:
-        from router.compiler import ContextCompiler
+        from .router.compiler import ContextCompiler
         _compiler = ContextCompiler()
     logger.debug("context-router: session started")
 
@@ -155,7 +155,7 @@ def _pre_api_request(**kwargs) -> dict | None:
         _adaptive.record_intent(result.intent)
     
     # Compute complexity for dynamic budget
-    from router.complexity import ComplexityEstimator
+    from .router.complexity import ComplexityEstimator
     conv_len = _adaptive.conversation.total_turns if _adaptive else 0
     complexity = ComplexityEstimator.estimate(user_msg, conversation_length=conv_len)
     
@@ -174,7 +174,7 @@ def _pre_api_request(**kwargs) -> dict | None:
     # Observability panel (debug log only)
     if logger.isEnabledFor(logging.DEBUG):
         try:
-            from router.observability import render_panel
+            from .router.observability import render_panel
             panel = render_panel(
                 intent=result.intent,
                 confidence=policy.get("_confidence", result.confidence),
@@ -205,7 +205,7 @@ def _pre_api_request(**kwargs) -> dict | None:
             request_body.pop("tools", None)
             logger.debug("  tools: removed (policy=none)")
         elif policy["tools"] == "filtered":
-            from router.tool_registry import tools_for_intent
+            from .router.tool_registry import tools_for_intent
             needed = tools_for_intent(result.intent)
             if needed:
                 all_tools = request_body["tools"]
@@ -218,7 +218,7 @@ def _pre_api_request(**kwargs) -> dict | None:
     
     # Inject Request Planner hint into system message if multi-tool
     try:
-        from router.planner import detect_plan, format_plan_hint
+        from .router.planner import detect_plan, format_plan_hint
         plan = detect_plan(user_msg)
         if plan and messages:
             hint = format_plan_hint(plan)
@@ -242,7 +242,7 @@ def _pre_api_request(**kwargs) -> dict | None:
 def _record_metrics_async(result, complexity, policy, compiler, router):
     """Record request to MetricsStore (best-effort, don't break the flow)."""
     try:
-        from router.metrics import MetricsStore
+        from .router.metrics import MetricsStore
         store = MetricsStore()
         fb = compiler.get_last_feedback() if compiler else None
         store.record_request(
@@ -291,7 +291,7 @@ def _post_api_request(**kwargs) -> None:
         if _adaptive and _compiler:
             feedback = _compiler.get_last_feedback()
             if feedback:
-                from router.adaptive import CompilerFeedback
+                from .router.adaptive import CompilerFeedback
                 fb = CompilerFeedback(
                     system_tokens=feedback["system_tokens"],
                     history_tokens=feedback["history_tokens"],
