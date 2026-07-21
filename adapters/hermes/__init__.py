@@ -101,7 +101,7 @@ def register(ctx) -> None:
     
     # 4. Apply patches to Hermes internals
     try:
-        from patches.system_prompt import init as init_patches, apply_patches
+        from .patches.system_prompt import init as init_patches, apply_patches
         init_patches(_router, _compiler, _manifest_text)
         apply_patches()
         logger.info("  patches: applied")

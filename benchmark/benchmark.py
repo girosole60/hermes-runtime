@@ -6,7 +6,8 @@ from dataclasses import dataclass, field
 
 PLUGIN_DIR = os.path.expanduser("~/.hermes/plugins/context-router")
 HERMES_SRC = os.path.expanduser("~/.hermes/hermes-agent")
-for p in (HERMES_SRC, PLUGIN_DIR):
+PROJECT_DIR = os.path.expanduser("~/Desktop/hermes-runtime")
+for p in (HERMES_SRC, PLUGIN_DIR, PROJECT_DIR):
     if p not in sys.path: sys.path.insert(0, p)
 
 TEST_SETS = {
